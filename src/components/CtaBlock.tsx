@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ExsunLink } from '@/components/ExsunLink';
 
 interface CtaBlockProps {
   variant?: 'default' | 'article';
@@ -23,14 +23,13 @@ export function CtaBlock({ variant = 'default' }: CtaBlockProps) {
           Сравните курсы, резервы и условия обменников на ExSun.
         </p>
       </div>
-      <Link
-        href="https://exsun.net/?utm_source=landing_page"
-        target="_blank"
-        rel="noopener noreferrer"
+      <ExsunLink
+        href="https://exsun.net/"
+        placement={variant === 'article' ? 'article_cta' : 'bottom_cta'}
         className="w-full shrink-0 rounded-[12px] bg-white px-5 py-3.5 text-center text-sm font-bold text-orange transition-transform hover:scale-105 sm:w-auto sm:px-8 sm:py-5"
       >
         Сравнить курсы ↗
-      </Link>
+      </ExsunLink>
     </aside>
   );
 }

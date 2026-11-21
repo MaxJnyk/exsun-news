@@ -1,14 +1,13 @@
-import Link from 'next/link';
+import { ExsunLink } from '@/components/ExsunLink';
 
 export function TopBanner() {
   const show = process.env.NEXT_PUBLIC_SHOW_TOP_BANNER === 'true';
   if (!show) return null;
 
   return (
-    <Link
-      href="https://exsun.net/?utm_source=landing_page"
-      target="_blank"
-      rel="noopener noreferrer"
+    <ExsunLink
+      href="https://exsun.net/"
+      placement="top_strip"
       className="sticky top-0 z-50 flex w-full items-center justify-center gap-2 px-4 py-2 text-center transition-opacity hover:opacity-95 sm:gap-4 sm:py-2.5"
       style={{
         background: 'linear-gradient(90deg, #ff6b3d, #ff9a51, #e8447a, #ff6b3d, #ff9a51)',
@@ -78,6 +77,6 @@ export function TopBanner() {
       >
         →
       </span>
-    </Link>
+    </ExsunLink>
   );
 }

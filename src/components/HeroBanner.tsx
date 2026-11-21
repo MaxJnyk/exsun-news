@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
+
+import { ExsunLink } from '@/components/ExsunLink';
 
 export function HeroBanner() {
   const show = process.env.NEXT_PUBLIC_SHOW_TOP_BANNER === 'true';
@@ -8,10 +9,9 @@ export function HeroBanner() {
   return (
     <div className="border-b border-[#e5e5e5] bg-white">
       <div className="mx-auto max-w-[1280px] px-3 py-2 md:px-6 md:py-3">
-        <Link
-          href="https://exsun.net/?utm_source=landing_page"
-          target="_blank"
-          rel="noopener noreferrer"
+        <ExsunLink
+          href="https://exsun.net/"
+          placement="hero"
           className="group relative block select-none overflow-hidden rounded-lg md:rounded-xl"
         >
           {/* Фоновая картинка */}
@@ -160,7 +160,7 @@ export function HeroBanner() {
               ExSun
             </span>
           </div>
-        </Link>
+        </ExsunLink>
       </div>
     </div>
   );

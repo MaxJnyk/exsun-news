@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CtaBlock } from '@/components/CtaBlock';
+import { ExsunLink } from '@/components/ExsunLink';
 import { NewsCard } from '@/components/NewsCard';
 import { ShareButtons } from '@/components/ShareButtons';
 import { TagIcon } from '@/components/TagIcon';
@@ -203,14 +204,13 @@ export default async function NewsStoryPage(props: PageProps<'/news/[slug]'>) {
 
         {/* Source */}
         <div className="mt-6">
-          <a
+          <ExsunLink
             href={article.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            placement="article_source"
             className="text-sm font-medium text-muted transition-colors hover:text-orange"
           >
             Источник: {article.source} →
-          </a>
+          </ExsunLink>
         </div>
       </article>
 
