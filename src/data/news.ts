@@ -575,8 +575,21 @@ export function getFeaturedNews(): NewsArticle | undefined {
   return news.find((n) => n.featured) ?? news[0];
 }
 
+/** Дата строки в формате DD.MM.YYYY */
+const parseArticleDate = (date: string): Date => {
+  const [day, month, year] = date.split('.').map(Number);
+  return new Date(year, (month ?? 1) - 1, day ?? 1);
+};
+
 export function getTodayNews(): NewsArticle[] {
-  return news.filter((n) => n.date === '28.09.2026' && !n.featured);
+  // свежесть считаем по дате публикации, а не по захардкоженному дню (EXS-018)
+  const now = Date.now();
+  const day = 24 * 60 * 60 * 1000;
+
+  return news.filter((n) => {
+    const published = parseArticleDate(n.date).getTime();
+    return !n.featured && published <= now && now - published < day;
+  });
 }
 
 export function getYesterdayNews(): NewsArticle[] {

@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { LegalLayout } from '@/components/LegalLayout';
 
 export const metadata: Metadata = {
-  title: 'Контакты — ExSun Crypto News',
+  // бренд добавляет шаблон из layout, иначе он задваивается (EXS-020)
+  title: 'Контакты',
   description:
     'Связь с редакцией ExSun Crypto News: email, Telegram, предложения о сотрудничестве.',
   alternates: { canonical: 'https://news.exsun.net/contacts' },
