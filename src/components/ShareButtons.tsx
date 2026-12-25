@@ -32,7 +32,8 @@ export function ShareButtons({ title, slug }: ShareButtonsProps) {
   };
 
   return (
-    <div className="flex items-center gap-3">
+    // кнопки переносятся на новую строку и не уходят за экран на 320–412px (EXS-019)
+    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
       <span className="text-sm font-semibold text-muted">Поделиться:</span>
       <button
         onClick={() => share('telegram')}

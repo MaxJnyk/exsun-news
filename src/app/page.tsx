@@ -13,6 +13,12 @@ const baseUrl = 'https://news.exsun.net';
 export default function HomePage() {
   const featured = getFeaturedNews();
   const todayNews = getTodayNews();
+  // когда за сутки ничего не вышло, соседние с главной карточки
+  // берём из последних публикаций, а не оставляем пустоту (EXS-018)
+  const sideNews =
+    todayNews.length > 0
+      ? todayNews
+      : news.filter((a) => a.slug !== featured?.slug);
 
   const itemListJsonLd = {
     '@context': 'https://schema.org',
@@ -48,7 +54,15 @@ export default function HomePage() {
           Главное из мира криптовалют за 24 часа
         </h1>
         <p className="text-xs text-muted sm:text-sm lg:text-base">
-          {1 + todayNews.length} свежих материалов
+          {todayNews.length > 0
+            ? `${todayNews.length} ${
+                todayNews.length === 1
+                  ? 'свежий материал'
+                  : todayNews.length < 5
+                    ? 'свежих материала'
+                    : 'свежих материалов'
+              } за 24 часа`
+            : 'Свежих материалов за 24 часа нет — ниже последние публикации'}
         </p>
       </section>
 
@@ -63,7 +77,7 @@ export default function HomePage() {
           )}
           {/* 2 карточки справа */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-1 lg:gap-5">
-            {todayNews.slice(0, 2).map((article) => (
+            {sideNews.slice(0, 2).map((article) => (
               <NewsCard key={article.slug} article={article} />
             ))}
           </div>
@@ -80,7 +94,7 @@ export default function HomePage() {
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
           {news
-            .filter((a) => a.slug !== featured?.slug && !todayNews.slice(0, 2).some((t) => t.slug === a.slug))
+            .filter((a) => a.slug !== featured?.slug && !sideNews.slice(0, 2).some((t) => t.slug === a.slug))
             .map((article) => (
               <NewsCard key={article.slug} article={article} />
             ))}
