@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import type { Metadata } from 'next';
+
 import { CtaBlock } from '@/components/CtaBlock';
 import { NewsCard } from '@/components/NewsCard';
 import {
@@ -9,6 +11,15 @@ import {
 } from '@/data/news';
 
 const baseUrl = 'https://news.exsun.net';
+
+// при отсутствии свежих публикаций — честный заголовок страницы и вкладки (EXS-018)
+export function generateMetadata(): Metadata {
+  const hasFresh = getTodayNews().length > 0;
+
+  return hasFresh
+    ? { title: 'Главное из мира криптовалют за 24 часа' }
+    : { title: 'Последние материалы из мира криптовалют' };
+}
 
 export default function HomePage() {
   const featured = getFeaturedNews();
@@ -51,7 +62,9 @@ export default function HomePage() {
           className="mb-3 max-w-[820px] text-2xl font-extrabold leading-[1.2] text-ink sm:mb-4 sm:text-3xl lg:text-[40px]"
           style={{ letterSpacing: '-1.4px' }}
         >
-          Главное из мира криптовалют за 24 часа
+          {todayNews.length > 0
+            ? 'Главное из мира криптовалют за 24 часа'
+            : 'Последние материалы из мира криптовалют'}
         </h1>
         <p className="text-xs text-muted sm:text-sm lg:text-base">
           {todayNews.length > 0
